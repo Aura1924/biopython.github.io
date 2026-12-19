@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify – Web Player: Music for everyone</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <nav class="sidebar">
+      <div class="side-panel panel-nav">
+        <div class="logo">
+          <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+            <path fill="#1ed760" d="M24 0C10.7 0 0 10.7 0 24s10.7 24 24 24 24-10.7 24-24S37.3 0 24 0zm11 34.6c-.5.8-1.5 1-2.3.6-6.2-3.8-14-4.7-23.3-2.6-1 .2-2-.4-2.2-1.4-.2-1 .4-2 1.4-2.2 10.1-2.3 18.7-1.2 25.6 3 .9.5 1.1 1.5.8 2.6zm2.9-6.5c-.6 1-1.9 1.4-2.9.8-7.1-4.4-18-5.7-26.4-3.1-1.1.3-2.3-.3-2.7-1.5-.3-1.1.3-2.3 1.5-2.7 9.5-2.9 21.6-1.4 29.8 3.6 1 .6 1.4 1.9.7 2.9zm.3-6.8C30.1 16.6 16.8 16.2 8.9 18.7c-1.3.4-2.7-.3-3.2-1.6-.4-1.3.3-2.7 1.6-3.2 9.1-2.8 23.9-2.4 34.1 3.7 1.2.7 1.6 2.3.9 3.5-.7 1.1-2.3 1.5-3.1 3.2z"/>
+          </svg>
+          <span>Spotify</span>
+        </div>
+        <a class="nav-item active" href="#">
+          <svg viewBox="0 0 24 24"><path d="M12.5 3.247a1 1 0 0 0-1 0L4 7.5V20h4.5v-6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v6H20V7.5l-7.5-4.253ZM20.5 9.3l-7-4.028a1 1 0 0 0-1 0l-7 4.028V8.5l7.5-4.253a1 1 0 0 1 1 0l7.5 4.253v.847Z"/></svg>
+          <span>Home</span>
+        </a>
+        <a class="nav-item" href="#" id="navSearch">
+          <svg viewBox="0 0 24 24"><path d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.798 5.851-2.136l3.29 3.241a1 1 0 0 0 1.414-1.414l-3.313-3.264a8.959 8.959 0 0 0 2.162-5.706c0-5.14-4.226-9.279-9.404-9.279Zm-7.407 9.279c0-4.006 3.302-7.279 7.407-7.279s7.404 3.273 7.404 7.279-3.3 7.279-7.407 7.279-7.404-3.273-7.404-7.279Z"/></svg>
+          <span>Search</span>
+        </a>
+        <a class="nav-item" href="#">
+          <svg viewBox="0 0 24 24"><path d="M3 22a1 1 0 0 1-1-1V3a1 1 0 0 1 2 0v18a1 1 0 0 1-1 1ZM15.5 2.134A1 1 0 0 0 14 3v18a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V6.464a1 1 0 0 0-.5-.866l-6-3.464ZM9 2.134A1 1 0 0 0 7.5 3v18a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V3a1 1 0 0 0-1.5-.866L9 2.134Z"/></svg>
+          <span>Your Library</span>
+        </a>
+        <div class="side-actions">
+          <button class="action-btn">
+            <span class="plus-icon">+</span> Create Playlist
+          </button>
+          <button class="action-btn">
+            <svg viewBox="0 0 16 16"><path d="M15 14.992a.5.5 0 0 1-.5.508H1.5a.5.5 0 0 1-.5-.5V8.5a.5.5 0 0 1 .5-.5h13a.5.5 0 0 1 .5.5v6.492ZM11 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM4.5 3.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Z"/></svg>
+            Podcasts
+          </button>
+        </div>
+        <div class="lib-filters">
+          <button class="chip active">Playlists</button>
+          <button class="chip">Artists</button>
+          <button class="chip">Albums</button>
+          <button class="chip">Podcasts &amp; Shows</button>
+        </div>
+        <div class="lib-header">
+          <span class="sort">Recents</span>
+          <button class="grid-btn" title="Show as grid">
+            <svg viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1-.75-.75v-4.5Zm6 0A.75.75 0 0 1 6.75 1h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5Zm6 0A.75.75 0 0 1 12.75 1h2.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75v-4.5Z"/></svg>
+          </button>
+        </div>
+        <ul class="playlist-list" id="playlistList"><!-- populated by JS --></ul>
+      </div>
+
+      <div class="side-panel panel-premium">
+        <div class="premium-box">
+          <p class="p-title">Preview of Spotify</p>
+          <p class="p-sub">Sign up to get unlimited songs and podcasts with occasional ads. No credit card needed.</p>
+          <a href="#" class="btn btn-white">Sign up free</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main" id="main">
+      <header class="topbar" id="topbar">
+        <div class="nav-arrows">
+          <button class="circle-btn" id="backBtn" title="Back">
+            <svg viewBox="0 0 16 16"><path d="M11.03.47a.75.75 0 0 1 0 1.06L4.56 8l6.47 6.47a.75.75 0 1 1-1.06 1.06L2.44 8 9.97.47a.75.75 0 0 1 1.06 0Z"/></svg>
+          </button>
+          <button class="circle-btn" id="fwdBtn" title="Forward">
+            <svg viewBox="0 0 16 16"><path d="M4.97.47a.75.75 0 0 0 0 1.06L11.44 8l-6.47 6.47a.75.75 0 1 0 1.06 1.06L13.56 8 6.03.47a.75.75 0 0 0-1.06 0Z"/></svg>
+          </button>
+        </div>
+        <div class="search-box hidden" id="searchBox">
+          <svg viewBox="0 0 24 24"><path d="M10.533 1.279c-5.18 0-9.407 4.14-9.407 9.279s4.226 9.279 9.407 9.279c2.234 0 4.29-.798 5.851-2.136l3.29 3.241a1 1 0 0 0 1.414-1.414l-3.313-3.264a8.959 8.959 0 0 0 2.162-5.706c0-5.14-4.226-9.279-9.404-9.279Zm-7.407 9.279c0-4.006 3.302-7.279 7.407-7.279s7.404 3.273 7.404 7.279-3.3 7.279-7.407 7.279-7.404-3.273-7.404-7.279Z"/></svg>
+          <input type="text" id="searchInput" placeholder="What do you want to play?" autocomplete="off" />
+        </div>
+        <div class="topbar-right">
+          <button class="btn btn-upgrade">Upgrade Now</button>
+          <button class="profile-btn" title="Account">
+            <span class="avatar">Q</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="content" id="content"><!-- populated by JS --></section>
+    </main>
+
+    <!-- ============ PLAYER BAR ============ -->
+    <footer class="player">
+      <div class="now-playing">
+        <img id="npArt" class="np-art" src="" alt="album art" />
+        <div class="np-meta">
+          <a href="#" class="np-title" id="npTitle">—</a>
+          <a href="#" class="np-artist" id="npArtist">—</a>
+        </div>
+        <button class="icon-btn like-btn" id="likeBtn" title="Save to Liked Songs">
+          <svg viewBox="0 0 16 16"><path d="M1.69 2A4.58 4.58 0 0 1 8 2.02l.29.31.3-.3a4.58 4.58 0 0 1 6.42 6.42l-7.07 7.07-6.95-6.95A4.58 4.58 0 0 1 1.69 2Z"/></svg>
+        </button>
+      </div>
+
+      <div class="center-player">
+        <div class="control-row">
+          <button class="icon-btn" id="shuffleBtn" title="Enable shuffle">
+            <svg viewBox="0 0 16 16"><path d="M13.151.922a.75.75 0 1 0-1.06 1.06L13.109 3H11.16a3.75 3.75 0 0 0-2.873 1.34l-6.173 7.356A2.25 2.25 0 0 1 .39 12.5H0V14h.391a3.75 3.75 0 0 0 2.873-1.34l6.173-7.356a2.25 2.25 0 0 1 1.724-.804h1.947l-1.017 1.018a.75.75 0 1 0 1.06 1.06L15.98 3.75 13.15.922ZM.391 3.5H0V2h.391c1.152 0 2.24.53 2.955 1.436l6.173 7.356A2.25 2.25 0 0 0 11.16 12.5h1.947l-1.017-1.018a.75.75 0 1 1 1.06-1.06l2.829 2.828-2.829 2.828a.75.75 0 1 1-1.06-1.06L13.109 14H11.16a3.75 3.75 0 0 1-2.873-1.34l-6.173-7.356A2.25 2.25 0 0 0 .39 3.5Z"/></svg>
+          </button>
+          <button class="icon-btn" id="prevBtn" title="Previous">
+            <svg viewBox="0 0 16 16"><path d="M3.3 1a.7.7 0 0 1 .7.7v5.15l9.95-5.57a.7.7 0 0 1 1.05.6v12.24a.7.7 0 0 1-1.05.6L4 9.15v5.15a.7.7 0 0 1-.7.7H1.7a.7.7 0 0 1-.7-.7V1.7a.7.7 0 0 1 .7-.7h1.6Z"/></svg>
+          </button>
+          <button class="play-btn" id="playBtn" title="Play">
+            <svg viewBox="0 0 16 16" id="playIcon"><path d="M3 1.713a.7.7 0 0 1 1.05-.607l10.89 6.288a.7.7 0 0 1 0 1.212L4.05 14.894A.7.7 0 0 1 3 14.287V1.713Z"/></svg>
+            <svg viewBox="0 0 16 16" id="pauseIcon" class="hidden"><path d="M2.7 1a.7.7 0 0 0-.7.7v12.6a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7H2.7Zm8 0a.7.7 0 0 0-.7.7v12.6a.7.7 0 0 0 .7.7h2.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7h-2.6Z"/></svg>
+          </button>
+          <button class="icon-btn" id="nextBtn" title="Next">
+            <svg viewBox="0 0 16 16"><path d="M12.7 1a.7.7 0 0 0-.7.7v5.15L2.05 1.377a.7.7 0 0 0-1.05.607v12.046a.7.7 0 0 0 1.05.607L12 9.15v5.15a.7.7 0 0 0 .7.7h1.6a.7.7 0 0 0 .7-.7V1.7a.7.7 0 0 0-.7-.7h-1.6Z"/></svg>
+          </button>
+          <button class="icon-btn" id="repeatBtn" title="Enable repeat">
+            <svg viewBox="0 0 16 16"><path d="M0 4.75A3.75 3.75 0 0 1 3.75 1h8.5A3.75 3.75 0 0 1 16 4.75v5A3.75 3.75 0 0 1 12.25 13H5.17l1.515 1.515a.75.75 0 1 1-1.06 1.06L2.19 12.636a.75.75 0 0 1 0-1.06l3.434-3.435a.75.75 0 1 1 1.06 1.06L5.172 11.5h7.078a2.25 2.25 0 0 0 2.25-2.25v-5A2.25 2.25 0 0 0 12.25 2h-8.5A2.25 2.25 0 0 0 1.5 4.25v5A2.25 2.25 0 0 0 3.75 11.5V13H3.75A3.75 3.75 0 0 1 0 9.25v-4.5Z"/></svg>
+          </button>
+        </div>
+        <div class="progress-row">
+          <span class="time" id="curTime">0:00</span>
+          <div class="progress" id="progressBar">
+            <div class="bar"><div class="fill" id="progressFill"></div><div class="knob" id="progressKnob"></div></div>
+          </div>
+          <span class="time" id="totTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="extra-controls">
+        <button class="icon-btn" title="Lyrics">
+          <svg viewBox="0 0 16 16"><path d="M3.5 1.5h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Zm1 4a1 1 0 0 0 0 2h7a1 1 0 1 0 0-2h-7Zm0 4a1 1 0 1 0 0 2h4a1 1 0 1 0 0-2H4.5Z"/></svg>
+        </button>
+        <button class="icon-btn" title="Queue">
+          <svg viewBox="0 0 16 16"><path d="M15 15H1v-1.5h14V15Zm0-4.5H1V9h14v1.5ZM14.5 7a2.5 2.5 0 1 1 0-5 .5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5ZM4.21 8.904A1.5 1.5 0 0 1 2 7.5v-2a1.5 1.5 0 0 1 3 0v.5h3v-1l4 2.5-4 2.5v-1H4.21Z"/></svg>
+        </button>
+        <button class="icon-btn" title="Connect to a device">
+          <svg viewBox="0 0 16 16"><path d="M6 2.75A2.75 2.75 0 0 0 3.25 0h-1.5A1.25 1.25 0 0 0 .5 1.25v13.5A1.25 1.25 0 0 0 1.75 16h1.5A2.75 2.75 0 0 0 6 13.25v-10.5ZM10 13a3 3 0 1 1 6 0 3 3 0 0 1-6 0Zm6.5-8.5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5ZM14 3.5a.5.5 0 0 1-.5.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 1 .5.5Z"/></svg>
+        </button>
+        <div class="volume-wrap">
+          <button class="icon-btn" id="muteBtn" title="Mute">
+            <svg viewBox="0 0 16 16" id="volIcon"><path d="M9.741.85a.75.75 0 0 1 .375.65v13a.75.75 0 0 1-1.125.65l-6.925-4a3.642 3.642 0 0 1-1.33-4.967 3.639 3.639 0 0 1 1.33-1.332l6.925-4a.75.75 0 0 1 .75 0Zm-6.924 5.3a2.139 2.139 0 0 0 0 3.7l5.8 3.35V2.8l-5.8 3.35Zm8.683 4.29V5.56a2.75 2.75 0 0 1 0 4.88Z"/></svg>
+          </button>
+          <div class="volume" id="volumeBar">
+            <div class="bar"><div class="fill" id="volumeFill"></div><div class="knob" id="volumeKnob"></div></div>
+          </div>
+        </div>
+        <button class="icon-btn" title="Full screen">
+          <svg viewBox="0 0 16 16"><path d="M4.5 0H1v3h1.5V1.5H6V0H4.5ZM15 0h-3.5v1.5H15V4.5h1V0H15ZM1 16h3.5v-1.5H1V11.5H0V16h1Zm14 0h-3.5v-1.5H15V11.5h1V16h-1Z"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
